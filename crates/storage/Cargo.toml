@@ -9,7 +9,7 @@ domain.workspace = true
 thiserror.workspace = true
 jiff.workspace = true
 jiff-sqlx = { version = "0.1", features = ["postgres"] }
-sqlx = { version = "0.8", default-features = false, features = [
+sqlx = { version = "0.9", default-features = false, features = [
     "runtime-tokio",
     "tls-rustls-ring",
     "postgres",

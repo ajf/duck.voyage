@@ -7,7 +7,7 @@
 
 services:
   postgres:
-    image: docker.io/library/postgres:16
+    image: docker.io/library/postgres:19
     environment:
       POSTGRES_USER: duck
       POSTGRES_PASSWORD: duck

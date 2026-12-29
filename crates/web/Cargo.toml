@@ -17,7 +17,7 @@ hex = "0.4.3"
 image = "0.25.10"
 jiff.workspace = true
 maud = { version = "0.27.0", features = ["axum"] }
-qrcode = "0.14.1"
+qrcode = "0.15.0"
 serde = { version = "1.0.229", features = ["derive"] }
 thiserror.workspace = true
 tokio = { version = "1.53", features = ["full"] }

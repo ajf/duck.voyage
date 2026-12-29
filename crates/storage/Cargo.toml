@@ -16,6 +16,6 @@ sqlx = { version = "0.8", default-features = false, features = [
     "macros",
     "migrate",
 ] }
-rand = "0.9"
+rand = "0.10"
 object_store = { version = "0.12", features = ["aws"] }
 bytes = "1"

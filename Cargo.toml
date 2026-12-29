@@ -13,7 +13,7 @@ domain = { path = "crates/domain" }
 storage = { path = "crates/storage" }
 auth = { path = "crates/auth" }
 
-aes = "0.7" # version paired to fpe 0.5.1 (cipher 0.3 traits)
+aes = "0.9" # version paired to fpe 0.5.1 (cipher 0.3 traits)
 anyhow = "1"
 # Pinned exactly: 0.6+ hardcodes the revised NIST domain floor (min 4 digits
 # at radix 36), rejecting our 3-char payload — a trade-off duck-voyage.md §3.2

@@ -23,7 +23,7 @@ thiserror.workspace = true
 tokio = { version = "1.53", features = ["full"] }
 tower = "0.5.3"
 tower-http = { version = "0.7.0", features = ["trace"] }
-tower-sessions = "0.14.0"
+tower-sessions = "0.15.0"
 tower-sessions-sqlx-store = { version = "0.15.0", features = ["postgres"] }
 tower_governor = "0.8.0"
 tracing = "0.1"

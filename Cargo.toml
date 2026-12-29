@@ -19,7 +19,7 @@ anyhow = "1"
 # at radix 36), rejecting our 3-char payload — a trade-off duck-voyage.md §3.2
 # accepts knowingly. The codec's output is frozen once labels print, so any
 # upgrade must keep the golden-vector test green.
-fpe = "=0.5.1"
+fpe = "=0.7.0"
 jiff = "0.2"
 proptest = "1"
 thiserror = "2"

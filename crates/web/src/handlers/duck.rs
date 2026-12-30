@@ -211,7 +211,7 @@ pub async fn log_sighting(
         Some(raw) => {
             let parsed = DateTime::strptime("%Y-%m-%dT%H:%M", raw)
                 .map_err(|e| WebError::BadRequest(format!("seen_at: {e}")))?
-                .to_zoned(TimeZone::UTC)
+                .to_zoned_datetime(TimeZone::UTC)
                 .map_err(|e| WebError::BadRequest(format!("seen_at: {e}")))?
                 .timestamp();
             let now = jiff::Timestamp::now().as_second();

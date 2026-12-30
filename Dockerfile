@@ -2,7 +2,7 @@
 # Build-time DB access is avoided via the committed .sqlx offline metadata
 # (SQLX_OFFLINE=true).
 
-FROM rust:1.97-bookworm AS chef
+FROM rust:1.101-bookworm AS chef
 RUN cargo install cargo-chef --locked
 WORKDIR /app
 

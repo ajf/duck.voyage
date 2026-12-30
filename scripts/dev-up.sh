@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Local dev stack via podman (no docker/compose on this machine):
-# Postgres 16 (:5432), MinIO (:9000 API / :9001 console), Keycloak (:8081).
+# Postgres 19 (:5432), MinIO (:9000 API / :9001 console), Keycloak (:8081).
 # Everything is local; nothing here touches any deployment target.
 set -euo pipefail
 
@@ -19,8 +19,8 @@ done
 
 podman run -d --pod "$POD" --name duck-pg \
     -e POSTGRES_USER=duck -e POSTGRES_PASSWORD=duck -e POSTGRES_DB=duck \
-    -v duck-pg:/var/lib/postgresql/data \
-    docker.io/library/postgres:16 >/dev/null
+    -v duck-pg:/var/lib/postgresql \
+    docker.io/library/postgres:19 >/dev/null
 
 podman run -d --pod "$POD" --name duck-minio \
     -e MINIO_ROOT_USER=minioadmin -e MINIO_ROOT_PASSWORD=minioadmin \

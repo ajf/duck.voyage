@@ -57,7 +57,7 @@ pub enum FlockCodeError {
     BadChar(char),
 }
 
-/// A flock's visible 3-character base36 prefix (`QK7` in `QK7-MX2P`).
+/// A flock's visible 3-character base36 prefix (`QK7` in `QK7-542ID`).
 /// Randomly assigned from the unused pool, never reused.
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct FlockCode(String);
@@ -121,16 +121,16 @@ pub enum DuckCodeError {
     BadChecksum,
 }
 
-/// The public 7-character code printed on a duck: 3-char flock prefix,
-/// 3-char FF1 payload, 1 Damm check character. Displayed grouped `QK7-MX2P`.
+/// The public 8-character code printed on a duck: 3-char flock prefix,
+/// 4-char FF1 payload, 1 Damm check character. Displayed grouped `QK7-542ID`.
 /// Validated on construction — holding one means charset, length, and
 /// checksum already passed.
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct DuckCode(String);
 
 impl DuckCode {
-    pub const LEN: usize = 7;
-    pub const PAYLOAD_LEN: usize = 3;
+    pub const LEN: usize = 8;
+    pub const PAYLOAD_LEN: usize = 4;
 
     /// The only way to obtain a `DuckCode` from untrusted input. Strips `-`,
     /// spaces, and dots; accepts any case.
@@ -175,7 +175,7 @@ impl DuckCode {
         FlockCode::parse(&self.0[..FlockCode::LEN]).expect("validated on construction")
     }
 
-    /// The encrypted payload digits (positions 3..6).
+    /// The encrypted payload digits (positions 3..7).
     pub fn payload_digits(&self) -> [u8; Self::PAYLOAD_LEN] {
         let mut out = [0u8; Self::PAYLOAD_LEN];
         self.0[FlockCode::LEN..FlockCode::LEN + Self::PAYLOAD_LEN]
@@ -186,7 +186,7 @@ impl DuckCode {
         out
     }
 
-    /// Human-facing grouped form: `QK7-MX2P`.
+    /// Human-facing grouped form: `QK7-542ID`.
     pub fn display_grouped(&self) -> String {
         format!("{}-{}", &self.0[..FlockCode::LEN], &self.0[FlockCode::LEN..])
     }

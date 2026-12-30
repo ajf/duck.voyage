@@ -67,7 +67,7 @@ fn tweak_gives_flocks_independent_permutations() {
         })
         .count();
     // Same key, same seqs: only the tweak separates the mappings. Two
-    // independent permutations agree on a given point with p ≈ 1/46656.
+    // independent permutations agree on a given point with p ≈ 1/1,679,616.
     assert!(differing >= 95, "only {differing}/100 payloads differ");
 }
 
@@ -87,14 +87,14 @@ fn out_of_range_payloads_are_rejected_on_decode() {
     let codec = codec();
     let flock = FlockCode::parse("QK7").unwrap();
     // Hand-build well-formed codes (valid charset + check char) whose payload
-    // decrypts beyond the 10k flock ceiling; most of the 46,656-payload space
+    // decrypts beyond the 10k flock ceiling; almost all of the 1,679,616-payload space
     // qualifies, so scanning a few hundred candidates must hit both outcomes.
     let outcomes: HashSet<bool> = (0u32..300)
         .map(|payload_value| {
             let digits: Vec<u8> = flock
                 .digits()
                 .into_iter()
-                .chain((0..3).rev().map(|shift| (payload_value / 36u32.pow(shift) % 36) as u8))
+                .chain((0..DuckCode::PAYLOAD_LEN as u32).rev().map(|shift| (payload_value / 36u32.pow(shift) % 36) as u8))
                 .collect();
             let check = Damm36::check_digit(digits.iter().copied());
             let text: String = digits.into_iter().chain([check]).map(Base36::char_of).collect();
@@ -112,7 +112,7 @@ proptest! {
         seq in 1u32..=10_000,
         flock_seed in 0u32..46_656,
         lowercase_mask in any::<u8>(),
-        dash_pos in 0usize..8,
+        dash_pos in 0usize..DuckCode::LEN + 1,
     ) {
         let flock_text: String = (0..3).rev()
             .map(|shift| Base36::char_of((flock_seed / 36u32.pow(shift) % 36) as u8))

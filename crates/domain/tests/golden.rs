@@ -28,12 +28,13 @@ fn codec_output_is_frozen() {
     assert_eq!(vectors, expected);
 }
 
-/// Recorded 2026-07-22 from the first green run under fpe 0.5.1. Append-only.
+/// Recorded 2026-12-30 for the 4-character payload; fpe 0.5.1 and 0.7.0 agree.
+/// Replaces the 3-character vectors, which were never distributed. Append-only.
 const EXPECTED: [(&str, u32, &str); 6] = [
-    ("QK7", 1, "QK7XFRZ"),
-    ("QK7", 2, "QK7RXOT"),
-    ("QK7", 100, "QK7QVM1"),
-    ("QK7", 10_000, "QK7APN7"),
-    ("00A", 1, "00A6ESV"),
-    ("ZZZ", 4_242, "ZZZF5L5"),
+    ("QK7", 1, "QK78P2OJ"),
+    ("QK7", 2, "QK7542ID"),
+    ("QK7", 100, "QK7PRPLT"),
+    ("QK7", 10_000, "QK7FGUBP"),
+    ("00A", 1, "00AIB5JH"),
+    ("ZZZ", 4_242, "ZZZLM3E8"),
 ];

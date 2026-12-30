@@ -2,13 +2,5 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended"
-  ],
-  "packageRules": [
-    {
-      "description": "fpe is pinned: 0.6+ rejects our 3-character FF1 payload, so printed codes would stop decoding. aes is held at the version fpe 0.5.1 needs. See Cargo.toml.",
-      "matchManagers": ["cargo"],
-      "matchPackageNames": ["fpe", "aes"],
-      "enabled": false
-    }
   ]
 }

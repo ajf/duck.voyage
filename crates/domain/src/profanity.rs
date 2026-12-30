@@ -7,7 +7,7 @@ pub struct Profanity;
 
 impl Profanity {
     /// Uppercase substrings. Three-letter entries catch bad flock prefixes
-    /// exactly; longer entries catch words appearing anywhere in a 7-char
+    /// exactly; longer entries catch words appearing anywhere in an 8-char
     /// code. Includes a few digit-for-letter spellings.
     const BLOCKED: &'static [&'static str] = &[
         "ANAL", "ANUS", "ARSE", "ASS", "A55", "BOOB", "CNT", "COC", "COK", "CRAP", "CUM",
@@ -41,7 +41,7 @@ mod tests {
 
     #[test]
     fn leaves_ordinary_codes_alone() {
-        ["QK7", "PGN", "XFR", "QK7XFRZ", "00A6ESV", "ZZZF5L5"]
+        ["QK7", "PGN", "XFR", "QK7542ID", "00AIB5JH", "ZZZLM3E8"]
             .iter()
             .for_each(|text| assert!(!Profanity::matches(text), "{text}"));
     }

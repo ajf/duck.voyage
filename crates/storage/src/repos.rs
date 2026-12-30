@@ -9,7 +9,7 @@ use domain::{
 };
 use jiff::Timestamp;
 use jiff_sqlx::ToSqlx;
-use rand::Rng;
+use rand::RngExt;
 use sqlx::PgPool;
 
 use crate::error::RepoError;

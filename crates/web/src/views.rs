@@ -4,7 +4,7 @@
 use auth::ProviderSummary;
 use domain::DuckCode;
 use jiff::Timestamp;
-use maud::{html, Markup, PreEscaped, DOCTYPE};
+use maud::{html, Html, DOCTYPE};
 use storage::{
     CommentView, DuckSummary, FlockDuckStatus, FollowedDuck, MySighting, NotificationView,
     RecentFind, SightingView, VesselOption,
@@ -75,7 +75,7 @@ impl Nav {
 pub struct Page;
 
 impl Page {
-    fn layout(title: &str, nav: &Nav, flash: Option<&str>, body: Markup) -> Markup {
+    fn layout(title: &str, nav: &Nav, flash: Option<&str>, body: Html) -> Html {
         html! {
             (DOCTYPE)
             html lang="en" {
@@ -83,7 +83,7 @@ impl Page {
                     meta charset="utf-8";
                     meta name="viewport" content="width=device-width, initial-scale=1";
                     title { (title) " · duck.voyage" }
-                    style { (PreEscaped(CSS)) }
+                    style { (Html::from_already_escaped_const(CSS)) }
                     script src="/static/htmx.min.js" defer {}
                 }
                 body hx-boost="true" {
@@ -122,7 +122,7 @@ impl Page {
         }
     }
 
-    fn summary_table(ducks: &[DuckSummary]) -> Markup {
+    fn summary_table(ducks: &[DuckSummary]) -> Html {
         html! {
             @if ducks.is_empty() {
                 p class="muted" { "Nothing here yet." }
@@ -148,7 +148,7 @@ impl Page {
         }
     }
 
-    fn finds_table(finds: &[RecentFind]) -> Markup {
+    fn finds_table(finds: &[RecentFind]) -> Html {
         html! {
             @if finds.is_empty() {
                 p class="muted" { "No finds yet — the first one could be yours." }
@@ -179,7 +179,7 @@ impl Page {
         traveled: &[DuckSummary],
         seen: &[DuckSummary],
         adrift: &[DuckSummary],
-    ) -> Markup {
+    ) -> Html {
         Self::layout("home", nav, None, html! {
             p {
                 "Found a rubber duck with a QR code on a cruise? Scanning it leads here. "
@@ -206,7 +206,7 @@ impl Page {
         })
     }
 
-    pub fn missing(nav: &Nav, ducks: &[DuckSummary]) -> Markup {
+    pub fn missing(nav: &Nav, ducks: &[DuckSummary]) -> Html {
         Self::layout("missing ducks", nav, None, html! {
             p {
                 "Ducks that were found at least once, then went silent for over a year. "
@@ -216,7 +216,7 @@ impl Page {
         })
     }
 
-    pub fn login(nav: &Nav, providers: &[ProviderSummary], return_to: Option<&str>) -> Markup {
+    pub fn login(nav: &Nav, providers: &[ProviderSummary], return_to: Option<&str>) -> Html {
         Self::layout("log in", nav, None, html! {
             p { "Log in to record finds, comment, and follow ducks." }
             @for p in providers {
@@ -238,14 +238,14 @@ impl Page {
         })
     }
 
-    pub fn error_page(code: &str, message: &str) -> Markup {
+    pub fn error_page(code: &str, message: &str) -> Html {
         Self::layout(code, &Nav::anonymous(), None, html! {
             h2 { (code) }
             p { (message) }
         })
     }
 
-    pub fn origination_form(nav: &Nav, code: &DuckCode) -> Markup {
+    pub fn origination_form(nav: &Nav, code: &DuckCode) -> Html {
         Self::layout("define duck", nav, None, html! {
             h2 { "Define duck " span class="code" { (code.display_grouped()) } }
             p {
@@ -280,7 +280,7 @@ impl Page {
 
     /// The owner's view of a staged duck: details preview + the set-sail
     /// confirmation. Everyone else sees a 404.
-    pub fn staged(nav: &Nav, code: &DuckCode, details: &domain::DuckDetails) -> Markup {
+    pub fn staged(nav: &Nav, code: &DuckCode, details: &domain::DuckDetails) -> Html {
         Self::layout("ready to sail", nav, None, html! {
             h2 {
                 span class="code" { (code.display_grouped()) }
@@ -303,7 +303,7 @@ impl Page {
         })
     }
 
-    pub fn duck(nav: &Nav, flash: Option<&str>, view: DuckView) -> Markup {
+    pub fn duck(nav: &Nav, flash: Option<&str>, view: DuckView) -> Html {
         let DuckView {
             code,
             name,
@@ -387,7 +387,7 @@ impl Page {
                     }
                     button { "Record the find" }
                 }
-                script { (PreEscaped(GEO_JS)) }
+                script { (Html::from_already_escaped_const(GEO_JS)) }
             } @else {
                 p {
                     a href={ "/login?return_to=/d/" (code.as_str()) } {
@@ -466,7 +466,7 @@ impl Page {
         providers: &[ProviderSummary],
         users: &[storage::AdminUserOverview],
         flocks: &[storage::AdminFlockOverview],
-    ) -> Markup {
+    ) -> Html {
         Self::layout("admin", nav, flash, html! {
             h2 { "Login providers configured" }
             @if providers.is_empty() {
@@ -544,7 +544,7 @@ impl Page {
         notifications: &[NotificationView],
         sightings: &[MySighting],
         follows: &[FollowedDuck],
-    ) -> Markup {
+    ) -> Html {
         Self::layout("me", nav, None, html! {
             h2 { "Activity" }
             @if notifications.is_empty() {
@@ -616,7 +616,7 @@ impl Page {
         flash: Option<&str>,
         flocks: &[(domain::Flock, Vec<FlockDuckStatus>)],
         mint_batch_max: u16,
-    ) -> Markup {
+    ) -> Html {
         Self::layout("my flocks", nav, flash, html! {
             p {
                 "A flock is your own block of duck codes under one prefix. Mint codes, print "
@@ -721,7 +721,7 @@ function duckAttachLocation() {
 impl Page {
     /// The vessel picker's options, grouped by current cruise line;
     /// operator-less vessels fall into a trailing "Other" group.
-    fn vessel_options(vessels: &[VesselOption]) -> Markup {
+    fn vessel_options(vessels: &[VesselOption]) -> Html {
         let mut by_line: std::collections::BTreeMap<&str, Vec<&VesselOption>> =
             std::collections::BTreeMap::new();
         let mut unaffiliated: Vec<&VesselOption> = Vec::new();
@@ -770,6 +770,6 @@ impl When {
 }
 
 /// Standalone error page (no session context needed).
-pub fn error_page(code: &str, message: &str) -> Markup {
+pub fn error_page(code: &str, message: &str) -> Html {
     Page::error_page(code, message)
 }

@@ -7,7 +7,7 @@
 
 services:
   postgres:
-    image: docker.io/library/postgres:16
+    image: docker.io/library/postgres:19
     environment:
       POSTGRES_USER: duck
       POSTGRES_PASSWORD: duck
@@ -15,7 +15,7 @@ services:
     ports:
       - "5432:5432"
     volumes:
-      - duck-pg:/var/lib/postgresql/data
+      - duck-pg:/var/lib/postgresql
 
   minio:
     image: docker.io/minio/minio:latest

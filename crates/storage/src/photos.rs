@@ -5,8 +5,8 @@ use domain::PhotoKey;
 use object_store::aws::AmazonS3Builder;
 use object_store::local::LocalFileSystem;
 use object_store::path::Path as ObjectPath;
-use object_store::ObjectStore;
-use rand::Rng;
+use object_store::{ObjectStore, ObjectStoreExt};
+use rand::RngExt;
 
 #[derive(Debug, thiserror::Error)]
 pub enum PhotoStoreError {

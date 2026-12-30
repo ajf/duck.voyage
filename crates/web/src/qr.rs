@@ -12,8 +12,8 @@ pub enum QrError {
 
 /// QR label rendering (duck-voyage.md §9): the full URL in ALL CAPS keeps the
 /// payload in QR alphanumeric mode; ECC level Q tolerates 25% damage. With
-/// the canonical 29-char `HTTPS://DUCK.VOYAGE/D/XXXXXXX` payload this yields
-/// a Version 2 (25×25) code.
+/// the canonical 30-char `HTTPS://DUCK.VOYAGE/D/XXXXXXXX` payload this yields
+/// a Version 3 (29×29) code.
 pub struct QrLabel;
 
 impl QrLabel {
@@ -42,23 +42,23 @@ mod tests {
     use super::*;
     use qrcode::Version;
 
-    /// The production payload must stay within Version 2 at ECC-Q — 29
-    /// alphanumeric chars is exactly the capacity, with the doc's canonical
-    /// domain. (Local dev URLs are longer and may bump the version; that's
+    /// The production payload must stay within Version 3 at ECC-Q (47
+    /// alphanumeric chars) with the doc's canonical domain; at 30 chars it is
+    /// one over Version 2's capacity. (Local dev URLs are longer and may bump the version; that's
     /// fine, only printed labels care.)
     #[test]
-    fn production_url_fits_version_2_q() {
-        let code = DuckCode::parse("QK7XFRZ").unwrap();
+    fn production_url_fits_version_3_q() {
+        let code = DuckCode::parse("QK7542ID").unwrap();
         let url = QrLabel::url("https://duck.voyage", &code);
-        assert_eq!(url, "HTTPS://DUCK.VOYAGE/D/QK7XFRZ");
-        assert_eq!(url.len(), 29);
+        assert_eq!(url, "HTTPS://DUCK.VOYAGE/D/QK7542ID");
+        assert_eq!(url.len(), 30);
         let qr = QrCode::with_error_correction_level(&url, EcLevel::Q).unwrap();
-        assert_eq!(qr.version(), Version::Normal(2));
+        assert_eq!(qr.version(), Version::Normal(3));
     }
 
     #[test]
     fn png_renders() {
-        let code = DuckCode::parse("QK7XFRZ").unwrap();
+        let code = DuckCode::parse("QK7542ID").unwrap();
         let png = QrLabel::png("https://duck.voyage", &code).unwrap();
         assert_eq!(&png[..8], b"\x89PNG\r\n\x1a\n");
     }

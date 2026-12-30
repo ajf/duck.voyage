@@ -8,14 +8,14 @@ rust-version.workspace = true
 domain.workspace = true
 thiserror.workspace = true
 jiff.workspace = true
-jiff-sqlx = { version = "0.1", features = ["postgres"] }
-sqlx = { version = "0.8", default-features = false, features = [
+jiff-sqlx = { version = "1", features = ["postgres"] }
+sqlx = { version = "0.9", default-features = false, features = [
     "runtime-tokio",
     "tls-rustls-ring",
     "postgres",
     "macros",
     "migrate",
 ] }
-rand = "0.9"
-object_store = { version = "0.12", features = ["aws"] }
+rand = "0.10"
+object_store = { version = "0.14", features = ["aws"] }
 bytes = "1"

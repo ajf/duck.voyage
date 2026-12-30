@@ -1,0 +1,42 @@
+# Test pull requests before merge. Queries are type-checked against the dev
+# stack's real Postgres, and the container image is built but not pushed.
+
+name: test
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgres://duck:duck@localhost:5432/duck
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Start Postgres and apply migrations
+        run: |
+          docker compose up -d postgres
+          timeout 60 sh -c 'until psql "$DATABASE_URL" -qc "select 1" >/dev/null 2>&1; do sleep 1; done'
+          for f in migrations/*.sql; do psql "$DATABASE_URL" -q -v ON_ERROR_STOP=1 -f "$f"; done
+
+      # Uses the toolchain pinned in rust-toolchain.toml.
+      - name: Test against the live schema
+        env:
+          SQLX_OFFLINE: "false"
+        run: cargo test --workspace --locked
+
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: false
+          cache-from: type=gha

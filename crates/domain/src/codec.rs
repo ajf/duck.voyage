@@ -18,7 +18,7 @@ pub enum CodecError {
 }
 
 /// Encodes and decodes duck codes: `(flock, seq)` ⟷ printed code, via FF1
-/// format-preserving encryption over the 3-digit base36 payload domain,
+/// format-preserving encryption over the 4-digit base36 payload domain,
 /// tweaked by the flock prefix so every flock gets an independent permutation.
 ///
 /// Holds one cipher per key generation; old generations are decode-only,
